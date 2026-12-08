@@ -96,7 +96,7 @@ window.__nl = function(e){
 
 // -- Affiliate link handler (opens target; later replace with real URLs) --
 window.__aff = function(name){
-  toast('קישור שותפים ל-' + name + '. באתר האמיתי, זה יוביל לאתר בית ההשקעות.');
+  toast('הקישור ל-' + name + ' נמצא בדף ההשוואה.');
   return false;
 };
 
@@ -115,13 +115,7 @@ var FV = function(m, r, y){ var i = r/1200, n = y*12; return i ? m * (Math.pow(1
 
 var CITY = { sof:['סופיה, בולגריה',.4555], bud:['בודפשט, הונגריה',.5074], ath:['אתונה, יוון',.5301], lis:['ליסבון, פורטוגל',.6977], prg:['פראג, צ׳כיה',.6695], tbs:['טביליסי, גאורגיה',.3848], bkk:['בנגקוק, תאילנד',.4406], han:['האנוי, וייטנאם',.2681] };
 
-var BRK = [
-  {id:'excellence',n:'אקסלנס טרייד',ta:.0007,taMin:3,usMin:6,mon:15,off:true,fx:.0061},
-  {id:'ibi',n:'IBI טרייד',ta:.0008,taMin:2.35,usMin:7.5,mon:15,off:true,fx:.007},
-  {id:'meitav',n:'מיטב טרייד',ta:.0008,taMin:4.65,usMin:7.5,mon:15,off:true,fx:.0064},
-  {id:'interactive',n:'אינטראקטיב ישראל',ta:.0006,taMin:10,usMin:2.5,mon:0,off:false,fx:.0005},
-  {id:'bank',n:'בנק (דוגמה טיפוסית)',ta:.003,taMin:24,usMin:24,mon:0,off:false,fx:.005,cust:.007}
-];
+var BRK = [{"id":"psagot","n":"פסגות טרייד","url":"https://www.psagot.co.il","ta":0.0006,"taMin":2,"usMin":6,"mon":0,"off":false,"fx":0.0046},{"id":"altshuler","n":"אלטשולר שחם טרייד","url":"https://www.as-invest.co.il/trade/","ta":0.0007,"taMin":2.9,"usMin":6,"mon":0,"off":false,"fx":0.007},{"id":"excellence","n":"אקסלנס טרייד","url":"https://www.excellence.co.il","ta":0.0007,"taMin":3,"usMin":6,"mon":15,"off":true,"fx":0.0061},{"id":"ibi","n":"IBI טרייד","url":"https://www.ibi.co.il","ta":0.0008,"taMin":2.35,"usMin":7.5,"mon":15,"off":true,"fx":0.007},{"id":"meitav","n":"מיטב טרייד","url":"https://www.meitav.co.il/trade/","ta":0.0008,"taMin":4.65,"usMin":7.5,"mon":15,"off":true,"fx":0.0064},{"id":"bank","n":"בנק (דוגמה טיפוסית)","ta":0.003,"taMin":24,"usMin":24,"mon":0,"off":false,"fx":0.005,"cust":0.007}];
 
 var CALC = {
   freedom: function(){ var v=val('fr1'); if(!$('fr2'))return; $('fr2').textContent=(v*300/1e6).toFixed(2)+' מיליון ₪'; $('fr3').textContent='לפי 4% משיכה. בזהירות (3%): '+(v*400/1e6).toFixed(2)+' מ׳ ₪. בפחות זהירות (5%): '+(v*240/1e6).toFixed(2)+' מ׳ ₪.'; },
@@ -134,7 +128,7 @@ var CALC = {
   mortgage: function(){ if(!$('mg4'))return; var Pp=val('mg1'),y=Math.max(1,val('mg3')),n=y*12,f=function(r){var i=r/1200;return i?Pp*i/(1-Math.pow(1+i,-n)):Pp/n},a=f(val('mg2')),b=f(val('mg2')+1); $('mg4').textContent=fm(a)+' ₪ בחודש'; $('mg5').textContent='סה״כ ריבית לאורך התקופה: '+fm(a*n-Pp)+' ₪. אם הריבית עולה ב-1%: '+fm(b)+' ₪ בחודש (+'+fm(b-a)+' ₪). תרחיש, לא תחזית.'; },
   years: function(){ if(!$('yr5'))return; var i=val('yr3')/1200,s=val('yr1'),d=val('yr2'),g=val('yr4'),mo=0; while(s<g && mo<960){ s=s*(1+i)+d; mo++; } $('yr5').textContent=mo>=960?'יותר מ-80 שנה':(mo/12).toFixed(1)+' שנים'; $('yr6').textContent=mo>=960?'כדאי לבדוק מחדש הפקדה או יעד.':'הנחות: תשואה קבועה, ללא מיסים ואינפלציה. המציאות לא ישרה כך.'; },
   reloc: function(){ if(!$('rl3'))return; var b=val('rl1'),f=CITY[$('rl2').value][1],c=b*f; $('rl3').textContent=fm(c)+' ₪ בחודש'; $('rl4').textContent=Math.round((1-f)*100)+'% פחות מתל אביב. הון נדרש (4%): '+(c*300/1e6).toFixed(1)+' מ׳ ₪ במקום '+(b*300/1e6).toFixed(1)+'. לא כולל מס, ביטוח, ויזה, הובלה והכנסה.'; },
-  brokers: function(){ if(!$('bk5'))return; var pv=val('bk0'),n=val('bk1'),s=val('bk2'),nu=val('bk3'),cv=val('bk4'); var R=BRK.map(function(b){ var ta=n*Math.max(b.taMin,b.ta*s),us=nu*b.usMin*USD,fx=cv*b.fx,mon=b.off?Math.max(0,b.mon*12-(ta+us)):b.mon*12,cu=(b.cust||0)*pv; return {b:b,tot:ta+us+fx+mon+cu,det:'ת״א '+fm(ta)+' · ארה״ב '+fm(us)+' · המרה '+fm(fx)+' · דמי טיפול '+fm(mon)+(cu?' · משמרת '+fm(cu):'')}; }).sort(function(a,c){return a.tot-c.tot}); $('bk5').innerHTML=R.map(function(r,i){ return '<tr><th>'+(i===0?'<span class="good">● </span>':'')+r.b.n+'</th><td><b>'+fm(r.tot)+' ₪</b></td><td class="sm mut">'+r.det+'</td><td>'+(r.b.id==='bank'?'<span class="sm mut">להשוואה</span>':'<button class="afflink" type="button" data-aff="'+r.b.n+'">פתיחת חשבון <small>קישור שותפים</small></button>')+'</td></tr>'; }).join(''); }
+  brokers: function(){ if(!$('bk5'))return; var pv=val('bk0'),n=val('bk1'),s=val('bk2'),nu=val('bk3'),cv=val('bk4'); var R=BRK.map(function(b){ var ta=n*Math.max(b.taMin,b.ta*s),us=nu*b.usMin*USD,fx=cv*b.fx,mon=b.off?Math.max(0,b.mon*12-(ta+us)):b.mon*12,cu=(b.cust||0)*pv; return {b:b,tot:ta+us+fx+mon+cu,det:'ת״א '+fm(ta)+' · ארה״ב '+fm(us)+' · המרה '+fm(fx)+' · דמי טיפול '+fm(mon)+(cu?' · משמרת '+fm(cu):'')}; }).sort(function(a,c){return a.tot-c.tot}); $('bk5').innerHTML=R.map(function(r,i){ return '<tr><th>'+(i===0?'<span class="good">● </span>':'')+r.b.n+'</th><td><b>'+fm(r.tot)+' ₪</b></td><td class="sm mut">'+r.det+'</td><td>'+(r.b.id==='bank'||!r.b.url?'<span class="sm mut">להשוואה</span>':'<a class="afflink" href="'+r.b.url+'" target="_blank" rel="noopener nofollow">לאתר ←</a>')+'</td></tr>'; }).join(''); }
 };
 
 // Attach calculation to tool page
