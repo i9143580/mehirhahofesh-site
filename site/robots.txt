@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mehir-hahofesh.netlify.app/sitemap.xml
+Sitemap: https://mehirhahofesh.com/sitemap.xml
