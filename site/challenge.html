@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>אתגר 30 יום · מחיר החופש</title>
+<meta name="description" content="30 פעולות קטנות, אחת בכל יום, שישנו את מצבכם הכלכלי בלי שתתאמצו יותר מדי.">
+<link rel="canonical" href="https://mehir-hahofesh.netlify.app/challenge/">
+<meta property="og:title" content="אתגר 30 יום · מחיר החופש">
+<meta property="og:description" content="30 פעולות קטנות, אחת בכל יום, שישנו את מצבכם הכלכלי בלי שתתאמצו יותר מדי.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mehir-hahofesh.netlify.app/challenge/">
+<meta property="og:site_name" content="מחיר החופש">
+<meta property="og:locale" content="he_IL">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf4ea">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="מחיר החופש · RSS" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css">
+
+</head>
+<body data-page="challenge">
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header class="hdr" role="banner">
+    <div class="c bar">
+      <button class="menu-btn" id="mb" aria-label="פתיחת תפריט" aria-controls="drawer"><span aria-hidden="true">☰</span>תפריט</button>
+      <a class="brand" href="/" aria-label="מחיר החופש, לעמוד הבית">
+        <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="18" fill="var(--hoz)" opacity=".35"/>
+          <path d="M6 31c8-1 14-6 28-22" fill="none" stroke="var(--ac)" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="12" cy="29" r="2.2" fill="var(--ac)"/>
+          <circle cx="21" cy="24" r="2.9" fill="var(--ac)"/>
+          <circle cx="30" cy="13" r="3.7" fill="var(--ac)"/>
+        </svg>
+        <span>מחיר החופש<small>חופש כלכלי בעברית פשוטה</small></span>
+      </a>
+      <nav class="nav" aria-label="ראשית">
+        <button type="button" data-mega="saving" aria-expanded="false" class="">חיסכון</button>
+        <button type="button" data-mega="invest" aria-expanded="false" class="">השקעות</button>
+        <button type="button" data-mega="tools" aria-expanded="false" class="">כלים</button>
+        <button type="button" data-mega="more" aria-expanded="false">עוד</button>
+        <a href="/start/" class="start ">✎ התחילו כאן</a>
+      </nav>
+      <button class="ib" id="th" type="button" aria-label="החלפת מצב כהה/בהיר">🌙</button>
+    </div>
+    <div class="mega" id="mega" hidden></div>
+  </header>
+<div class="drawer" id="drawer" hidden>
+    <div class="pane" role="dialog" aria-label="תפריט">
+      <div class="top">
+        <b>תפריט</b>
+        <button class="ib" id="dc" type="button" aria-label="סגירה">✕</button>
+      </div>
+      <form class="srch" action="/search/" method="get" role="search">
+        <input type="search" name="q" placeholder="חיפוש באתר" aria-label="חיפוש">
+        <button class="btn sm2" type="submit">חפש</button>
+      </form>
+      <h3>חיסכון וצריכה נבונה</h3>
+      <ul><li><a href="/saving/">כל הפוסטים</a></li><li><a href="/post/three-baskets/">שלושה סלים</a></li><li><a href="/post/emergency/">קרן חירום</a></li><li><a href="/post/30-days/">כלל 30 הימים</a></li></ul>
+      <h3>השקעות</h3>
+      <ul><li><a href="/invest/">כל הפוסטים</a></li><li><a href="/post/index-funds/">קרן מחקה</a></li><li><a href="/post/fees-percent/">דמי ניהול</a></li><li><a href="/brokers/">בתי השקעות</a></li></ul>
+      <h3>חופש בחירה</h3>
+      <ul><li><a href="/freedom/">כל הפוסטים</a></li><li><a href="/post/my-number/">המספר שלי</a></li><li><a href="/post/relocation-option/">רילוקיישן</a></li></ul>
+      <h3>כלים</h3>
+      <ul><li><a href="/tools/freedom/">🎯 המספר שלי</a></li><li><a href="/tools/leaks/">🔍 דליפות</a></li><li><a href="/tools/hour/">⏱️ שעות עבודה</a></li><li><a href="/tools/safety/">🛟 קרן חירום</a></li><li><a href="/tools/compound/">📈 ריבית דריבית</a></li><li><a href="/tools/fees/">📉 דמי ניהול</a></li><li><a href="/tools/yield/">🏠 תשואת נדל״ן</a></li><li><a href="/tools/mortgage/">🔑 משכנתא</a></li><li><a href="/tools/years/">⏳ זמן עד היעד</a></li><li><a href="/tools/reloc/">✈️ רילוקיישן</a></li><li><a href="/tools/brokers/">⚖️ השוואת בתי השקעות</a></li></ul>
+      <h3>עוד</h3>
+      <ul><li><a href="/start/">התחילו כאן</a></li><li><a href="/challenge/">אתגר 30 יום</a></li><li><a href="/glossary/">מילון</a></li><li><a href="/shelf/">המדף</a></li><li><a href="/journal/">יומן החלטות</a></li><li><a href="/about/">מי אני</a></li><li><a href="/disclosure/">גילוי נאות</a></li><li><a href="/news/">ניוזלטר</a></li></ul>
+    </div>
+  </div>
+<main id="main">
+    <header class="ph2"><div class="c">
+    <p class="crumb"><a href="/">בית</a> / אתגר 30 יום</p>
+    <span class="hand">30 יום · שינוי אחד ביום</span>
+    <h1>אתגר 30 יום</h1>
+    <p>פעולה אחת בכל יום. סמנו ותראו את ההתקדמות.</p>
+  </div></header>
+    <section class="sec"><div class="n">
+      <div class="prog" id="ch-prog" role="progressbar" aria-label="התקדמות באתגר"><i style="width:0%"></i></div>
+      <p id="ch-sum" class="mut" style="text-align:center">סמנו משימות כדי לראות התקדמות.</p>
+      <ul class="days" id="ch-list">
+        <li><span class="dn">1</span><label><input type="checkbox"> לפתוח 3 חודשי חיובים ולסמן מה לא מזהים</label></li><li><span class="dn">2</span><label><input type="checkbox"> לבטל מנוי אחד שלא השתמשתם בו 60 יום</label></li><li><span class="dn">3</span><label><input type="checkbox"> למחוק אשראי שמור מאתר קניות אחד</label></li><li><span class="dn">4</span><label><input type="checkbox"> לבדוק דמי ניהול בפנסיה</label></li><li><span class="dn">5</span><label><input type="checkbox"> לבדוק דמי ניהול בקרן ההשתלמות</label></li><li><span class="dn">6</span><label><input type="checkbox"> לחשב את "המספר שלי"</label></li><li><span class="dn">7</span><label><input type="checkbox"> להשוות מחיר סלולר וחבילת גלישה</label></li><li><span class="dn">8</span><label><input type="checkbox"> להשוות מחיר אינטרנט ביתי</label></li><li><span class="dn">9</span><label><input type="checkbox"> לבדוק ביטוח רכב מול שתי הצעות</label></li><li><span class="dn">10</span><label><input type="checkbox"> לבדוק ביטוח דירה</label></li><li><span class="dn">11</span><label><input type="checkbox"> להתחיל רשימת "30 יום"</label></li><li><span class="dn">12</span><label><input type="checkbox"> לבטל 3 ניוזלטרים של חנויות</label></li><li><span class="dn">13</span><label><input type="checkbox"> להכין רשימת קניות לשבוע</label></li><li><span class="dn">14</span><label><input type="checkbox"> לחשב עלות שנתית של רכב</label></li><li><span class="dn">15</span><label><input type="checkbox"> לבדוק עמלות עו״ש בבנק</label></li><li><span class="dn">16</span><label><input type="checkbox"> לקבוע הוראת קבע לחיסכון</label></li><li><span class="dn">17</span><label><input type="checkbox"> להגדיר יעד לקרן חירום</label></li><li><span class="dn">18</span><label><input type="checkbox"> לבדוק אם יש כסף "שוכב" בעו״ש</label></li><li><span class="dn">19</span><label><input type="checkbox"> לחשב כמה שעות עבודה עולה קנייה גדולה</label></li><li><span class="dn">20</span><label><input type="checkbox"> לעבור על מנויים שנתיים ולשים תזכורות</label></li><li><span class="dn">21</span><label><input type="checkbox"> לבדוק חשבונות חשמל ומים</label></li><li><span class="dn">22</span><label><input type="checkbox"> לבחור יום בלי קניות בכלל</label></li><li><span class="dn">23</span><label><input type="checkbox"> לכתוב מה תעשו אם השוק יורד 30%</label></li><li><span class="dn">24</span><label><input type="checkbox"> לקרוא פוסט על קרנות מחקות</label></li><li><span class="dn">25</span><label><input type="checkbox"> להשוות עמלות בית השקעות לדפוס שלכם</label></li><li><span class="dn">26</span><label><input type="checkbox"> לבדוק החזר מס אפשרי</label></li><li><span class="dn">27</span><label><input type="checkbox"> לסדר מסמכים פיננסיים בתיקייה אחת</label></li><li><span class="dn">28</span><label><input type="checkbox"> לשוחח עם בן או בת הזוג על "מה זה חופש בשבילנו"</label></li><li><span class="dn">29</span><label><input type="checkbox"> לכתוב 3 דברים שהייתם עושים עם עוד זמן</label></li><li><span class="dn">30</span><label><input type="checkbox"> לסכם מה השתנה החודש, ולחגוג</label></li>
+      </ul>
+      <p class="fine" style="margin-top:1.2rem">הסימון נשמר בדפדפן שלכם בלבד, ולא נשלח אל האתר.</p>
+    </div></section>
+    <section class="sec"><div class="n"><div class="nl">
+    <div>
+      <h2>פוסט אחד בשבוע למייל</h2>
+      <p>כל יום ראשון בבוקר. בלי ספאם, בלי מכירה, בלי התחייבות.</p>
+    </div>
+    <form action="https://assets.mailerlite.com/jsonp/subscribe" method="post" onsubmit="return window.__nl(event)" aria-label="הרשמה לניוזלטר">
+      <label for="nl-email">כתובת מייל</label>
+      <input id="nl-email" type="email" name="email" placeholder="you@example.com" required>
+      <button class="btn" type="submit">הרשמה</button>
+    </form>
+  </div></div></section>
+  </main>
+<div class="dis"><div class="c">
+    <b>גילוי נאות ואזהרה:</b>
+    <p>האתר מחיר החופש הוא יומן אישי של אדם אנונימי. התוכן למטרות חינוך, מחשבה ודוגמה בלבד, ואינו מהווה ייעוץ השקעות, ייעוץ פנסיוני, שיווק פנסיוני, ייעוץ מס או המלצה אישית לפעולה כלשהי. כל פעולה פיננסית היא באחריות הקורא או הקוראת; בהחלטות משמעותיות כדאי להתייעץ עם איש מקצוע מורשה. חלק מהקישורים באתר הם קישורי שותפים (מסומנים במפורש); אם תפתחו חשבון דרכם, ייתכן שהבלוג יקבל עמלה, בלי עלות נוספת לכם. הדירוג במחשבונים נקבע לפי עלות בלבד. תשואות עבר אינן מעידות על העתיד.</p>
+  </div></div>
+  <footer role="contentinfo"><div class="c">
+    <div class="fg">
+      <div>
+        <b style="font:700 1.3rem var(--fd)">מחיר החופש</b>
+        <p class="mut" style="max-width:38ch;margin-top:.4rem">חופש כלכלי בעברית פשוטה. פוסט חדש בכל יום ראשון, נכתב ליד שולחן המטבח.</p>
+      </div>
+      <div><p class="ft">מדורים</p><ul>
+        <li><a href="/saving/">חיסכון</a></li>
+        <li><a href="/invest/">השקעות</a></li>
+        <li><a href="/freedom/">חופש בחירה</a></li>
+        <li><a href="/tools/">כלים</a></li>
+        <li><a href="/brokers/">בתי השקעות</a></li>
+      </ul></div>
+      <div><p class="ft">ללמוד</p><ul>
+        <li><a href="/start/">התחילו כאן</a></li>
+        <li><a href="/challenge/">אתגר 30 יום</a></li>
+        <li><a href="/glossary/">מילון</a></li>
+        <li><a href="/shelf/">המדף</a></li>
+        <li><a href="/journal/">יומן החלטות</a></li>
+      </ul></div>
+      <div><p class="ft">על הבלוג</p><ul>
+        <li><a href="/about/">מי אני</a></li>
+        <li><a href="/disclosure/">איך מתפרנס</a></li>
+        <li><a href="/news/">ניוזלטר</a></li>
+        <li><a href="/contact/">צור קשר</a></li>
+      </ul></div>
+      <div><p class="ft">משפטי</p><ul>
+        <li><a href="/privacy/">פרטיות</a></li>
+        <li><a href="/terms/">תנאי שימוש</a></li>
+        <li><a href="/disclosure/">גילוי נאות מלא</a></li>
+      </ul></div>
+    </div>
+    <div class="cp">
+      <span>© 2026 מחיר החופש</span>
+      <a href="#top" onclick="window.scrollTo(0,0);return false" style="color:var(--mut)">חזרה למעלה ↑</a>
+    </div>
+  </div></footer>
+<script src="/app.js" defer></script>
+</body>
+</html>
