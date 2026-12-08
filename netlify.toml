@@ -1,4 +1,3 @@
 [build]
-  publish = "mehirhahofesh-site/mehirhahofesh-site"
-    command = ""
-    
+  publish = "site"
+  command = ""
