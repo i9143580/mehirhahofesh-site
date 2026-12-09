@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#faf4ea">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="מחיר החופש · RSS" href="/feed.xml">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=mxg3fx9g">
 
 </head>
 <body>
@@ -79,7 +79,7 @@
       <h2>מה אנחנו אוספים</h2>
       <ul class="chk">
         <li><b>ניוזלטר:</b> כתובת מייל שאתם מזינים בטופס ההרשמה, שנשמרת אצל ספק הניוזלטר (MailerLite). אפשר להסיר הרשמה בכל עת מכל מייל שלנו.</li>
-        <li><b>נתוני גישה:</b> ספק האחסון (Netlify) רושם נתוני גישה טכניים בסיסיים. האתר לא מפעיל כרגע כלי מעקב או פרסום.</li>
+        <li><b>נתוני גישה:</b> ספק האחסון (Netlify) רושם נתוני גישה טכניים בסיסיים.</li><li><b>סטטיסטיקת גלישה:</b> רק אם אישרתם בהודעה שבתחתית המסך, האתר מפעיל את Google Analytics. הכלי אוסף נתונים סטטיסטיים מצטברים: מספר מבקרים, דפים שנצפו, מקור ההגעה, ובאופן כללי גם טווח גיל ותחומי עניין. כתובת ה-IP נשמרת מקוצרת. Google היא צד שלישי ופועלת לפי <a href="https://policies.google.com/privacy" rel="noopener">מדיניות הפרטיות שלה</a>. אפשר לבטל את האישור בכל עת, על ידי מחיקת נתוני האתר בדפדפן.</li>
         <li><b>תגובות:</b> כרגע אין טפסי תגובה באתר.</li>
       </ul>
       <h2>מה אנחנו לא עושים</h2>
@@ -89,7 +89,7 @@
         <li>לא משתפים נתונים אישיים עם צדדים שלישיים מלבד ספקי התשתית שלנו (אחסון, ניוזלטר)</li>
       </ul>
       <h2>Cookies</h2>
-      <p>האתר שומר בדפדפן שלכם בלבד (localStorage) את העדפת הצבע (כהה/בהיר) ואת סימוני אתגר 30 הימים. מידע זה לא נשלח אל האתר.</p>
+      <p>האתר שומר בדפדפן שלכם בלבד (localStorage) את העדפת הצבע (כהה/בהיר), את סימוני אתגר 30 הימים ואת הבחירה שלכם לגבי סטטיסטיקת גלישה. מידע זה לא נשלח אל האתר. אם אישרתם סטטיסטיקת גלישה, Google Analytics שומר גם עוגיות משלו.</p>
       <h2>זכויות</h2>
       <p>אפשר לפנות אלינו בכל עת כדי להסיר מידע שקשור אליכם (כתובת מייל), לקבל מידע שיש ברשותנו, או לבקש תיקון.</p>
       <p><a href="/contact/">צור קשר ←</a></p>
@@ -136,6 +136,8 @@
       <a href="#top" onclick="window.scrollTo(0,0);return false" style="color:var(--mut)">חזרה למעלה ↑</a>
     </div>
   </div></footer>
-<script src="/app.js" defer></script>
+<div id="ck" class="ck" hidden><p>האתר משתמש ב-Google Analytics כדי להבין כמה אנשים קוראים ומה מעניין אותם. <a href="/privacy/">פרטים</a></p><div class="ckb"><button type="button" data-ck="1">מאשר</button><button type="button" data-ck="0" class="ghost">לא תודה</button></div></div>
+<script>(function(){var ID='G-W2LEVLL0V5';function load(){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',ID,{anonymize_ip:true});}var c=null;try{c=localStorage.getItem('ck')}catch(e){}if(c==='1')load();else if(c===null){var b=document.getElementById('ck');b.hidden=false;b.addEventListener('click',function(e){var v=e.target.getAttribute('data-ck');if(v===null)return;try{localStorage.setItem('ck',v)}catch(x){}b.hidden=true;if(v==='1')load();});}})();</script>
+<script src="/app.js?v=mxg3fx9g" defer></script>
 </body>
 </html>

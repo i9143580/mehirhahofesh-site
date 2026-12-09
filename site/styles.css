@@ -129,3 +129,6 @@ footer ul{list-style:none;margin:0;padding:0}footer li a{display:inline-block;pa
 /* checklist: keep bold label + text on one flowing line */
 .chk li{display:block;position:relative;padding-inline-start:2rem}
 .chk li::before{position:absolute;inset-inline-start:0;top:0}
+
+.ck{position:fixed;inset-inline:1rem;bottom:1rem;z-index:60;max-width:34rem;margin-inline:auto;background:var(--card,#fffaf2);border:1px solid var(--line,#e4d6c3);border-radius:14px;padding:.9rem 1rem;box-shadow:0 6px 24px rgba(0,0,0,.12);font-size:.92rem}
+.ck p{margin:0 0 .6rem}.ckb{display:flex;gap:.5rem}.ckb button{border-radius:999px;padding:.45rem 1rem;border:1px solid currentColor;background:var(--ink,#2b2118);color:var(--paper,#fff);cursor:pointer}.ckb .ghost{background:transparent;color:inherit}
