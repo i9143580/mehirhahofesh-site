@@ -125,3 +125,7 @@ footer ul{list-style:none;margin:0;padding:0}footer li a{display:inline-block;pa
 .two>*,.c>*{min-width:0}
 [class*="grid"]>*,[class*="lay"]>*{min-width:0}
 .tl-wrap>*{min-width:0}
+
+/* checklist: keep bold label + text on one flowing line */
+.chk li{display:block;position:relative;padding-inline-start:2rem}
+.chk li::before{position:absolute;inset-inline-start:0;top:0}
