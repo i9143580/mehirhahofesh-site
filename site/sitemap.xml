@@ -169,6 +169,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://mehirhahofesh.com/post/elections-2026/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://mehirhahofesh.com/post/keren-hishtalmut/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
@@ -385,6 +391,11 @@
   </url>
   <url>
     <loc>https://mehirhahofesh.com/en/tools/brokers/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mehirhahofesh.com/en/post/elections-2026/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
