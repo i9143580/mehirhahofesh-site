@@ -131,6 +131,32 @@ var CALC = {
   brokers: function(){ if(!$('bk5'))return; var pv=val('bk0'),n=val('bk1'),s=val('bk2'),nu=val('bk3'),cv=val('bk4'); var R=BRK.map(function(b){ var ta=n*Math.max(b.taMin,b.ta*s),us=nu*b.usMin*USD,fx=cv*b.fx,mon=b.off?Math.max(0,b.mon*12-(ta+us)):b.mon*12,cu=(b.cust||0)*pv; return {b:b,tot:ta+us+fx+mon+cu,det:'ת״א '+fm(ta)+' · ארה״ב '+fm(us)+' · המרה '+fm(fx)+' · דמי טיפול '+fm(mon)+(cu?' · משמרת '+fm(cu):'')}; }).sort(function(a,c){return a.tot-c.tot}); $('bk5').innerHTML=R.map(function(r,i){ return '<tr><th>'+(i===0?'<span class="good">● </span>':'')+r.b.n+'</th><td><b>'+fm(r.tot)+' ₪</b></td><td class="sm mut">'+r.det+'</td><td>'+(r.b.id==='bank'||!r.b.url?'<span class="sm mut">להשוואה</span>':'<a class="afflink" href="'+r.b.url+'" target="_blank" rel="noopener nofollow">לאתר ←</a>')+'</td></tr>'; }).join(''); }
 };
 
+
+// -- Shared calculations: ?id=value in the address fills the tool's fields --
+(function(){
+  var tp = $('tp'); if (!tp || !document.body.getAttribute('data-tool')) return;
+  var q; try { q = new URLSearchParams(location.search); } catch(e) { return; }
+  q.forEach(function(v, k){ var e = $(k); if (e && tp.contains(e) && (e.tagName === 'INPUT' || e.tagName === 'SELECT')) e.value = v; });
+})();
+function shareUrl(){
+  var tp = $('tp'), p = [];
+  [].forEach.call($$('input[id], select[id]', tp), function(e){ if (e.value !== '') p.push(encodeURIComponent(e.id) + '=' + encodeURIComponent(e.value)); });
+  return location.origin + location.pathname + (p.length ? '?' + p.join('&') : '');
+}
+function shareText(){ var b = $('shr'); return b ? b.getAttribute('data-text') : document.title; }
+function syncWa(){ var w = $('shr-wa'); if (w) w.href = 'https://wa.me/?text=' + encodeURIComponent(shareText() + '\n' + shareUrl()); }
+if ($('shr')) {
+  syncWa();
+  $('tp').addEventListener('input', syncWa); $('tp').addEventListener('change', syncWa);
+  $('shr').addEventListener('click', function(){
+    var u = shareUrl(), ok = $('shr-ok');
+    if (navigator.share) { navigator.share({ title: shareText(), url: u }).catch(function(){}); return; }
+    var b = $('shr'), done = function(){ if (ok) ok.textContent = b.getAttribute('data-ok'); }, ask = function(){ window.prompt(b.getAttribute('data-copy'), u); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done, ask);
+    else ask();
+  });
+}
+
 // Attach calculation to tool page
 var toolKey = document.body.getAttribute('data-tool');
 if (toolKey && CALC[toolKey]) {

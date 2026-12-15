@@ -1,6 +1,8 @@
 /saving/  /saving  200
 /invest/  /invest  200
 /freedom/  /freedom  200
+/post/elections-2026/  /post-elections-2026  200
+/post/elections-2026  /post-elections-2026  200
 /post/keren-hishtalmut/  /post-keren-hishtalmut  200
 /post/keren-hishtalmut  /post-keren-hishtalmut  200
 /post/insurance/  /post-insurance  200
@@ -74,6 +76,8 @@
 /en/invest  /en-invest  200
 /en/freedom/  /en-freedom  200
 /en/freedom  /en-freedom  200
+/en/post/elections-2026/  /en-post-elections-2026  200
+/en/post/elections-2026  /en-post-elections-2026  200
 /en/post/keren-hishtalmut/  /en-post-keren-hishtalmut  200
 /en/post/keren-hishtalmut  /en-post-keren-hishtalmut  200
 /en/post/insurance/  /en-post-insurance  200
