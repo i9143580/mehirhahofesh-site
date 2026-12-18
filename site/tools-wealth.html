@@ -23,7 +23,7 @@
 <meta name="theme-color" content="#faf4ea">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="מחיר החופש · RSS" href="/feed.xml">
-<link rel="stylesheet" href="/styles.css?v=mxsp42cj">
+<link rel="stylesheet" href="/styles.css?v=mxsrzcjp">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"מה זה הון נקי?","acceptedAnswer":{"@type":"Answer","text":"כל הנכסים, כולל פנסיה, קרן השתלמות, גמל, השקעות, מזומן ונדל\"ן, פחות כל החובות, כולל משכנתא, הלוואות ומינוס."}},{"@type":"Question","name":"מה העושר החציוני בישראל?","acceptedAnswer":{"@type":"Answer","text":"לפי UBS Global Wealth Report 2026, העושר החציוני למבוגר בישראל בסוף 2025 היה 83,843 דולר, והממוצע 312,108 דולר. החציון לפי גיל משתנה מאוד: בגיל 25 הוא נמוך בהרבה, ובגיל 60 גבוה בהרבה."}},{"@type":"Question","name":"כמה מדויק האחוזון לישראל?","acceptedAnswer":{"@type":"Answer","text":"הלמ\"ס ובנק ישראל לא מפרסמים טבלת עושר לפי גיל, ולכן האחוזון לישראל הוא אומדן מודל: חציון UBS, עקומת גיל מכוילת ופיזור לפי מדד ג׳יני. הוא טוב בטווח האמצעי ופחות מדויק בקצוות. ההשוואה לארה״ב מבוססת ישירות על נתוני הסקר."}},{"@type":"Question","name":"האם לכלול את הדירה ואת הפנסיה?","acceptedAnswer":{"@type":"Answer","text":"כן. גם UBS וגם הפדרל ריזרב כוללים חיסכון פנסיוני ונדל\"ן בעושר, ולכן ההשוואה הוגנת רק כשהם בפנים. המחשבון מראה בנפרד כמה מהעושר שלכם נעול בדירה ובפנסיה."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"בית","item":"https://mehirhahofesh.com/"},{"@type":"ListItem","position":2,"name":"כלים","item":"https://mehirhahofesh.com/tools/"},{"@type":"ListItem","position":3,"name":"עושר מול בני גילך","item":"https://mehirhahofesh.com/tools/wealth/"}]}]}</script>
 </head>
 <body>
@@ -178,10 +178,17 @@ footer{color:var(--mute);font-size:.8rem;text-align:center;margin-top:30px}
 [data-theme=dark] .clist li:nth-child(odd){background:#2f251b}
 [data-theme=dark] .fh-f .fh-in{background:var(--s2)}
 [data-theme=dark] svg text[fill="#2b2420"]{fill:#f3e9da}
+
+.fh-after.hide{display:none}
+.fh-miss{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.fh-miss button{font:inherit;font-size:.82rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px dashed var(--rust);background:transparent;color:var(--rust);border-radius:99px;padding:5px 11px;cursor:pointer}
+.fh-miss button:hover{background:var(--soft)}
+.fh-f select:invalid,.fh-f select option[value=""]{color:var(--mute)}
+.scorebox>*{min-width:0;max-width:100%}.scorebox>div:last-child{width:100%}
 </style>
     <div class="c fhx" style="padding:1rem 0 2rem;max-width:56rem">
       
-  <div class="fh-live"><span>אתה בשלב <b id="liveRung">–</b> מתוך 10 בסולם העושר של בני גילך בישראל</span></div>
+  <div class="fh-live"><span id="liveW">מלאו גיל ולפחות נכס או חוב אחד, ותראו איפה אתם בסולם של בני גילכם.</span></div>
   <div class="fh-presets"><span class="fh-note" style="align-self:center">מילוי מהיר:</span>
     <button data-w="w30">בן 30, שוכר</button>
     <button data-w="w42">זוג בן 42, עם דירה</button>
@@ -189,14 +196,14 @@ footer{color:var(--mute);font-size:.8rem;text-align:center;margin-top:30px}
   </div>
   <div id="form2"></div>
 
-  <div class="fh-card">
+  <div class="fh-card fh-after">
     <h2>🧩 ממה בנוי העושר שלך</h2>
     <div class="mixbar" id="mixBar"></div>
     <ul class="clist" id="mixList"></ul>
     <div class="fh-note" id="mixNote"></div>
   </div>
 
-  <div class="fh-card fh-res">
+  <div class="fh-card fh-res fh-after">
     <h2>🪜 הסולם שלך: בישראל, בני גילך</h2>
     <p class="fh-sub" id="ilSub"></p>
     <div class="rungs" id="rungs"></div>
@@ -205,7 +212,7 @@ footer{color:var(--mute);font-size:.8rem;text-align:center;margin-top:30px}
     <p class="fh-note" id="ilTargets" style="margin-top:12px"></p>
   </div>
 
-  <div class="fh-card">
+  <div class="fh-card fh-after">
     <h2>🌍 מול בני גילך במדינה אחרת</h2>
     <div class="fh-grid" style="margin-bottom:8px"><div class="fh-f"><label for="cmpCountry">מדינה להשוואה</label><div class="fh-in"><select id="cmpCountry"></select></div></div></div>
     <p class="fh-sub" id="ctSub"></p>
@@ -213,27 +220,27 @@ footer{color:var(--mute);font-size:.8rem;text-align:center;margin-top:30px}
     <p class="fh-note" id="ctNote"></p>
   </div>
 
-  <div class="fh-card">
+  <div class="fh-card fh-after">
     <h2>🇺🇸 מול משקי בית בארה"ב באותו גיל (נתוני סקר מלאים)</h2>
     <p class="fh-sub">זה המקור הכי מפורט בעולם לנתונים כאלה: סקר ה-SCF של הפדרל ריזרב לשנת 2025, שפורסם באוקטובר 2026. ההשוואה היא לפי משק בית, לא לפי מבוגר.</p>
     <div class="ladder" id="ladderUS"></div>
     <p class="fh-note" id="usNote"></p>
   </div>
 
-  <div class="fh-card">
+  <div class="fh-card fh-after">
     <h2>📈 עקומת העושר בישראל לפי גיל, ואיפה אתם עליה</h2>
     <div id="chart"></div>
     <p class="fh-note">הקווים מראים את עושר הנקי למבוגר באחוזונים 25, 50, 75 ו-90 (אומדן). הנקודה היא אתם. ציר האנכי לוגריתמי.</p>
   </div>
 
-  <div class="fh-card">
+  <div class="fh-card fh-after">
     <h2>🏠 "המיליונר מהבית ממול": עושר צפוי לפי גיל והכנסה</h2>
     <p class="fh-sub">נוסחה מהספר של סטנלי ודנקו: הגיל כפול ההכנסה השנתית ברוטו של משק הבית, חלקי 10, פחות ירושות. מי שמחזיק פי 2 מזה ומעלה נחשב "צובר מצטיין" (PAW). מי שמחזיק חצי או פחות נחשב "צובר חלש" (UAW).</p>
     <div class="fh-kpis" id="mnd"></div>
     <p class="fh-note" id="mndNote"></p>
   </div>
 
-  <div class="fh-card">
+  <div class="fh-card fh-after">
     <h2>🗺️ סולם המדינות: העושר שלכם למבוגר מול המבוגר החציוני בכל מדינה</h2>
     <p class="fh-sub">לפי UBS Global Wealth Report 2026 (נתוני סוף 2025, בדולרים). כאן ההשוואה היא לכלל המבוגרים, בלי קשר לגיל.</p>
     <ul class="clist" id="clist"></ul>
@@ -278,7 +285,7 @@ footer{color:var(--mute);font-size:.8rem;text-align:center;margin-top:30px}
       <button class="btn" type="submit">הרשמה</button>
     </form>
   </div></div></section>
-    <script src="/fh.js?v=mxsp42cj" defer></script>
+    <script src="/fh.js?v=mxsrzcjp" defer></script>
   </main>
 <div class="dis"><div class="c">
     <b>גילוי נאות ואזהרה:</b>
@@ -324,6 +331,6 @@ footer{color:var(--mute);font-size:.8rem;text-align:center;margin-top:30px}
   </div></footer>
 <div id="ck" class="ck" hidden><p>האתר משתמש ב-Google Analytics כדי להבין כמה אנשים קוראים ומה מעניין אותם. <a href="/privacy/">פרטים</a></p><div class="ckb"><button type="button" data-ck="1">מאשר</button><button type="button" data-ck="0" class="ghost">לא תודה</button></div></div>
 <script>(function(){var ID='G-W2LEVLL0V5';function load(){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',ID,{anonymize_ip:true});}var c=null;try{c=localStorage.getItem('ck')}catch(e){}if(c==='1')load();else if(c===null){var b=document.getElementById('ck');b.hidden=false;b.addEventListener('click',function(e){var v=e.target.getAttribute('data-ck');if(v===null)return;try{localStorage.setItem('ck',v)}catch(x){}b.hidden=true;if(v==='1')load();});}})();</script>
-<script src="/app.js?v=mxsp42cj" defer></script>
+<script src="/app.js?v=mxsrzcjp" defer></script>
 </body>
 </html>

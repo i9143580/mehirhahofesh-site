@@ -23,10 +23,10 @@ const SECTIONS=[
   {id:'emp',label:'מעמד תעסוקתי',t:'s',o:[['emp','שכיר'],['self','עצמאי'],['both','שכיר וגם עצמאי'],['unemp','מובטל או מחפש עבודה']]},
   {id:'earners',label:'כמה מפרנסים במשק הבית',t:'s',o:[['2','שניים או יותר'],['1','מפרנס אחד']]},
   {id:'deps',label:'יש מישהו שתלוי בהכנסה שלך? (ילדים, בן או בת זוג)',t:'s',o:[['yes','כן'],['no','לא']]},
-  {id:'net',label:'הכנסה חודשית נטו',t:'n',u:'₪',d:18000,h:'מה שנכנס לחשבון היום, כולל קצבאות ודמי אבטלה.'},
-  {id:'gross',label:'הכנסה חודשית ברוטו',t:'n',u:'₪',d:24000,h:'לעצמאי: ההכנסה החייבת במס. למובטל: השכר הרגיל ברוטו כשעבדת.'},
-  {id:'exp',label:'סך ההוצאות החודשיות',t:'n',u:'₪',d:15500,h:'כל מה שיוצא, כולל משכנתא או שכר דירה והחזרי הלוואות.'},
-  {id:'ess',label:'הוצאות חיוניות בלבד',t:'n',u:'₪',d:11000,h:'דיור, אוכל, חשבונות, תחבורה, ביטוחים, החזרים.'}
+  {id:'net',label:'הכנסה חודשית נטו',t:'n',u:'₪',d:'',p:'למשל 18,000',h:'מה שנכנס לחשבון היום, כולל קצבאות ודמי אבטלה.'},
+  {id:'gross',label:'הכנסה חודשית ברוטו',t:'n',u:'₪',d:'',p:'למשל 24,000',h:'לעצמאי: ההכנסה החייבת במס. למובטל: השכר הרגיל ברוטו כשעבדת.'},
+  {id:'exp',label:'סך ההוצאות החודשיות',t:'n',u:'₪',d:'',p:'למשל 15,500',h:'כל מה שיוצא, כולל משכנתא או שכר דירה והחזרי הלוואות.'},
+  {id:'ess',label:'הוצאות חיוניות בלבד',t:'n',u:'₪',d:'',p:'למשל 11,000',h:'דיור, אוכל, חשבונות, תחבורה, ביטוחים, החזרים.'}
  ]},
  {id:'spend',icon:'💸',title:'הוצאות ותזרים',w:22,sub:'האם אתם חיים מתחת להכנסה ושולטים בה?',fields:[
   {id:'bills',label:'האם החשבונות משולמים בזמן?',t:'s',o:[['always','תמיד'],['mostly','כמעט תמיד'],['late','לפעמים מאחרים']]},
@@ -34,14 +34,14 @@ const SECTIONS=[
   {id:'budget',label:'האם אתם עוקבים אחרי ההוצאות?',t:'s',o:[['detail','כן, תקציב מפורט'],['rough','בערך'],['no','לא']]}
  ]},
  {id:'save',icon:'🛟',title:'חיסכון ונזילות',w:18,sub:'מה קורה אם מחר מגיעה הוצאה לא צפויה, או שההכנסה נעצרת?',fields:[
-  {id:'liquid',label:'חסכונות נזילים',t:'n',u:'₪',d:40000,h:'עו"ש בפלוס, פיקדונות, קרן כספית, מה שאפשר למשוך בתוך שבוע.'},
+  {id:'liquid',label:'חסכונות נזילים',t:'n',u:'₪',d:'',p:'למשל 40,000',h:'עו"ש בפלוס, פיקדונות, קרן כספית, מה שאפשר למשוך בתוך שבוע.'},
   {id:'sink',label:'יש חיסכון ייעודי להוצאות גדולות וצפויות? (רכב, חגים, תיקונים)',t:'s',o:[['yes','כן'],['part','חלקית'],['no','לא']]},
   {id:'auto',label:'יש העברה אוטומטית לחיסכון כל חודש?',t:'s',o:[['yes','כן'],['no','לא']]}
  ]},
  {id:'borrow',icon:'🏦',title:'חובות ואשראי',w:20,sub:'כמה מההכנסה הולך להחזרים, וכמה החוב עולה לכם.',fields:[
-  {id:'cons',label:'החזרי הלוואות צרכניות בחודש',t:'n',u:'₪',d:800,h:'רכב, הלוואות בנק, תשלומים בכרטיס. בלי משכנתא.'},
-  {id:'mort',label:'החזר משכנתא בחודש',t:'n',u:'₪',d:0,h:'אם אין משכנתא, משאירים 0.'},
-  {id:'hi',label:'יתרת חוב בריבית גבוהה',t:'n',u:'₪',d:0,h:'מינוס, אשראי מתגלגל, הלוואות בריבית מעל 8%.'},
+  {id:'cons',label:'החזרי הלוואות צרכניות בחודש',t:'n',u:'₪',d:'',p:'0 אם אין',h:'רכב, הלוואות בנק, תשלומים בכרטיס. בלי משכנתא.'},
+  {id:'mort',label:'החזר משכנתא בחודש',t:'n',u:'₪',d:'',p:'0 אם אין',h:'אם אין משכנתא, משאירים ריק.'},
+  {id:'hi',label:'יתרת חוב בריבית גבוהה',t:'n',u:'₪',d:'',p:'0 אם אין',h:'מינוס, אשראי מתגלגל, הלוואות בריבית מעל 8%.'},
   {id:'credit',label:'דירוג האשראי שלך (BDI או D&B)',t:'s',o:[['ex','מצוין'],['good','טוב'],['mid','בינוני'],['low','נמוך'],['unk','לא יודע']]}
  ]},
  {id:'protect',icon:'🛡️',title:'הגנה וביטוח',w:13,sub:'האם אירוע אחד יכול למוטט את משק הבית?',fields:[
@@ -52,31 +52,31 @@ const SECTIONS=[
  ]},
  {id:'retire',icon:'🧓',title:'פנסיה ופרישה',w:17,sub:'החיסכון שעובד בשבילכם עשרות שנים.',fields:[
   {id:'penRate',label:'שיעור ההפקדה הכולל לפנסיה',t:'n',u:'% מהשכר',d:18.5,h:'עובד, מעסיק ופיצויים. המינימום החוקי הוא 18.5%.',show:'emp'},
-  {id:'seDep',label:'הפקדה חודשית לפנסיה (עצמאי)',t:'n',u:'₪',d:1500,h:'החובה ב-2026: 4.45% עד 6,884.5 ₪, ו-12.55% מעל זה עד 13,769 ₪.',show:'self'},
+  {id:'seDep',label:'הפקדה חודשית לפנסיה (עצמאי)',t:'n',u:'₪',d:'',p:'למשל 1,500',h:'החובה ב-2026: 4.45% עד 6,884.5 ₪, ו-12.55% מעל זה עד 13,769 ₪.',show:'self'},
   {id:'unCov',label:'בזמן האבטלה: מה קורה עם הכיסוי הביטוחי בקרן הפנסיה?',t:'s',o:[['dep','ממשיך להפקיד'],['risk','עשיתי הסדר ריסק זמני'],['unk','לא יודע'],['none','לא עשיתי כלום']],h:'בלי הפקדות, הכיסוי למוות ולנכות עלול להיפסק אחרי כמה חודשים. הסדר ריסק זמני שומר עליו עד 24 חודשים.'},
   {id:'unBen',label:'דמי אבטלה מביטוח לאומי',t:'s',o:[['yes','מקבל'],['no','זכאי אבל לא הגשתי'],['na','לא זכאי או שהזכאות נגמרה']]},
-  {id:'depFee',label:'דמי ניהול מההפקדה',t:'n',u:'%',d:1.5,h:'מופיע בדוח השנתי של הקרן.'},
-  {id:'accFee',label:'דמי ניהול מהצבירה',t:'n',u:'% בשנה',d:0.2},
-  {id:'retSav',label:'סך החיסכון לטווח ארוך',t:'n',u:'₪',d:250000,h:'פנסיה, גמל, השתלמות ותיק השקעות, של כל משק הבית.'},
+  {id:'depFee',label:'דמי ניהול מההפקדה',t:'n',u:'%',d:'',p:'לא יודעים? השאירו ריק',h:'מופיע בדוח השנתי של הקרן.'},
+  {id:'accFee',label:'דמי ניהול מהצבירה',t:'n',u:'% בשנה',d:'',p:'לא יודעים? השאירו ריק'},
+  {id:'retSav',label:'סך החיסכון לטווח ארוך',t:'n',u:'₪',d:'',p:'למשל 250,000',h:'פנסיה, גמל, השתלמות ותיק השקעות, של כל משק הבית.'},
   {id:'hish',label:'קרן השתלמות',t:'s',o:[['max','מפקיד עד התקרה'],['part','מפקיד חלקית'],['old','יש קרן ישנה, לא מפקיד'],['none','אין']]}
  ]},
  {id:'invest',icon:'📈',title:'השקעות ותכנון',w:10,sub:'מה עושים עם הכסף שנשאר, ולאן הולכים.',fields:[
   {id:'invM',label:'השקעה שוטפת מעבר לפנסיה',t:'s',o:[['yes','כן, כל חודש בהוראת קבע'],['some','לפעמים'],['no','לא']]},
-  {id:'invFee',label:'עלות שנתית כוללת של ההשקעות',t:'n',u:'%',d:0.4,h:'דמי ניהול של הקופה או הבית ההשקעות, ועוד דמי ניהול של הקרנות.'},
+  {id:'invFee',label:'עלות שנתית כוללת של ההשקעות',t:'n',u:'%',d:'',p:'לא יודעים? השאירו ריק',h:'דמי ניהול של הקופה או הבית ההשקעות, ועוד דמי ניהול של הקרנות.'},
   {id:'div',label:'איך התיק מפוזר',t:'s',o:[['index','קרנות מחקות מדד רחבות'],['mix','מדדים ועוד מניות בודדות'],['narrow','כמה מניות בודדות או ענף אחד'],['cash','בעיקר מזומן ופיקדונות'],['na','אין השקעות']]},
   {id:'eq',label:'אחוז המניות בחיסכון לטווח ארוך',t:'n',u:'%',d:'',h:'כולל מסלול הפנסיה. אם לא יודעים, משאירים ריק.'},
   {id:'goals',label:'יעדים כלכליים',t:'s',o:[['written','כתובים, עם סכום ותאריך'],['general','יש כיוון כללי'],['none','אין']]}
  ]}
 ];
 
-function buildForm(spec,host){
+function buildForm(spec,host,blank){
   let h='';
   spec.forEach(s=>{
     h+=`<div class="fh-card"><h2>${s.icon} ${s.title}${s.w?`<span class="fh-w">משקל ${s.w}%</span>`:''}</h2><p class="fh-sub">${s.sub}</p><div class="fh-grid">`;
     s.fields.forEach(f=>{
       h+=`<div class="fh-f" id="wrap_${f.id}"><label for="${f.id}">${f.label}</label><div class="fh-in">`;
-      if(f.t==='s'){h+=`<select id="${f.id}">${f.o.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select>`;}
-      else{h+=`<input id="${f.id}" type="number" inputmode="decimal" value="${f.d}" ${f.d===''?'placeholder="לא יודע"':''}>${f.u?`<span class="fh-u">${f.u}</span>`:''}`;}
+      if(f.t==='s'){h+=`<select id="${f.id}">${blank?'<option value="" disabled selected>בחרו…</option>':''}${f.o.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select>`;}
+      else{h+=`<input id="${f.id}" type="number" inputmode="decimal" value="${f.d}" placeholder="${f.p||(f.d===''?'לא יודע':'')}">${f.u?`<span class="fh-u">${f.u}</span>`:''}`;}
       h+=`</div>${f.h?`<div class="fh-h">${f.h}</div>`:''}</div>`;
     });
     h+='</div></div>';
@@ -84,7 +84,7 @@ function buildForm(spec,host){
   host.innerHTML=h;
 }
 const HAS1=!!$('form1'),HAS2=!!$('form2');
-if(HAS1)buildForm(SECTIONS,$('form1'));
+if(HAS1)buildForm(SECTIONS,$('form1'),true);
 
 /* ---------- TAB 1: criteria ---------- */
 function fidTarget(age){return pl(age,[[22,0.1],[25,0.35],[30,1],[40,3],[50,6],[60,8],[67,10],[90,10]]);}
@@ -147,9 +147,9 @@ function compute1(){
     const r=v('penRate');
     add('retire','שיעור ההפקדה לפנסיה',5,pl(r,[[0,0],[12.5,40],[15,60],[18.5,90],[21,100]]),r+'%','18.5% זה המינימום, 20.5%+ מעולה','לבדוק בתלוש שההפקדה מחושבת על כל השכר הקבוע, ולבקש מהמעסיק הפקדה מוגדלת או הגדלת פיצויים ל-8.33%.');
   }
-  const dF=v('depFee'),aF=v('accFee');
-  const fs=(pl(dF,[[0,100],[1,100],[1.5,80],[2.5,50],[4,20],[6,0]])+pl(aF,[[0,100],[0.15,100],[0.22,85],[0.3,65],[0.4,40],[0.5,15]]))/2;
-  add('retire','דמי ניהול בפנסיה',4,fs,`${dF}% / ${aF}%`,'ממוצע שוק: כ-1.54% / 0.144%. ברירת מחדל: 1% / 0.22%',
+  const dF=v('depFee'),aF=v('accFee'),dU=raw('depFee')==='',aU=raw('accFee')==='';
+  const fs=((dU?40:pl(dF,[[0,100],[1,100],[1.5,80],[2.5,50],[4,20],[6,0]]))+(aU?40:pl(aF,[[0,100],[0.15,100],[0.22,85],[0.3,65],[0.4,40],[0.5,15]])))/2;
+  add('retire','דמי ניהול בפנסיה',4,fs,`${dU?'לא ידוע':dF+'%'} / ${aU?'לא ידוע':aF+'%'}`,'ממוצע שוק: כ-1.54% / 0.144%. ברירת מחדל: 1% / 0.22%',
     'להתקשר לקרן ולבקש הורדה. אם לא מסכימים, לעבור לקרן ברירת מחדל. ירידה של 0.1% מהצבירה שווה עשרות אלפי שקלים עד הפרישה.');
   const tgt=fidTarget(age),mult=v('retSav')/(gross*12);
   add('retire','חיסכון לטווח ארוך ביחס לשכר וגיל',5,pl(mult/tgt,[[0,0],[0.25,30],[0.5,55],[0.75,80],[1,100]]),`פי ${mult.toFixed(1)} מהשכר השנתי`,`יעד לגילך (${$('age').selectedOptions[0].text}): פי ${tgt.toFixed(1)} (Fidelity)`,
@@ -159,7 +159,7 @@ function compute1(){
   // INVEST
   const noInv=raw('div')==='na';
   add('invest','השקעה שוטפת מעבר לפנסיה',3,SEL('invM',{yes:100,some:55,no:10}),$('invM').selectedOptions[0].text,'הוראת קבע חודשית = 100','להגדיר הוראת קבע חודשית לקופת גמל להשקעה או לקרן מחקה מדד, אפילו 500 ₪ זה התחלה.');
-  add('invest','עלות ההשקעות',2,noInv?null:pl(v('invFee'),[[0,100],[0.2,100],[0.5,80],[1,50],[1.5,25],[2,5]]),noInv?'אין השקעות':v('invFee')+'% בשנה','עד 0.2% = 100. מעל 1% זה יקר','לעבור לקרנות מחקות זולות או לקופה עם דמי ניהול נמוכים. 1% בשנה על 30 שנה אוכל כרבע מהתיק.');
+  add('invest','עלות ההשקעות',2,noInv?null:(raw('invFee')===''?40:pl(v('invFee'),[[0,100],[0.2,100],[0.5,80],[1,50],[1.5,25],[2,5]])),noInv?'אין השקעות':(raw('invFee')===''?'לא ידוע':v('invFee')+'% בשנה'),'עד 0.2% = 100. מעל 1% זה יקר','לעבור לקרנות מחקות זולות או לקופה עם דמי ניהול נמוכים. 1% בשנה על 30 שנה אוכל כרבע מהתיק.');
   add('invest','פיזור',2,noInv?null:SEL('div',{index:100,mix:75,narrow:35,cash:30}),noInv?'אין השקעות':$('div').selectedOptions[0].text,'מדדים רחבים = 100','לרכז את רוב התיק במדדים רחבים (עולמי או S&P 500), ולהשאיר למניות בודדות עד 10%.');
   const eqRaw=raw('eq'),eqT=clamp(110-age,30,90);
   add('invest','חשיפה למניות ביחס לגיל',1.5,eqRaw===''?40:pl(Math.abs(v('eq')-eqT),[[0,100],[10,100],[20,70],[30,40],[45,10]]),eqRaw===''?'לא ידוע':v('eq')+'%',`יעד לגילך בערך ${eqT}% (110 פחות הגיל)`,`לבדוק את מסלול ההשקעה בפנסיה. בגילך מקובל בערך ${eqT}% מניות. מסלול "לפי גיל" עושה את זה אוטומטית.`);
@@ -185,6 +185,7 @@ const SECNAMES={spend:'הוצאות ותזרים',save:'חיסכון ונזיל�
 function tierOf(s10){const s=(s10-1)/9*100;return s>=80?['בריא כלכלית','var(--good)','ההתנהלות שלכם תקינה בכמעט כל המדדים. לפי סקר Pulse 2025, רק כשליש ממשקי הבית בארה"ב מגיעים לרמה הזו.']:s>=40?['מתמודד','var(--mid)','חלק מהתחומים בסדר וחלק דורשים טיפול. כך נמצאים רוב משקי הבית. הרשימה למטה אומרת מה הכי משתלם לתקן קודם.']:['פגיע','var(--bad)','יש כמה נורות אדומות. החדשות הטובות: הצעדים הראשונים (מינוס, קרן חירום, תקציב) משפרים את הציון הכי מהר.'];}
 
 function gaugeSVG(s10){
+  if(s10==null)return `<svg viewBox="0 0 200 120" width="200" height="120" role="img" aria-label="הציון עוד לא מוכן"><path d="M20 95 A80 80 0 0 1 180 95" fill="none" stroke="#efe3cf" stroke-width="16" stroke-linecap="round"/><text x="100" y="88" text-anchor="middle" font-size="34" font-weight="800" fill="#b9ab98">?</text><text x="100" y="110" text-anchor="middle" font-size="12" fill="#6f645b">מתוך 10</text></svg>`;
   const a=(s10-1)/9, R=80, cx=100, cy=95;
   const ang=Math.PI*(1-a), x=cx+R*Math.cos(ang), y=cy-R*Math.sin(ang);
   const t=tierOf(s10);
@@ -209,6 +210,22 @@ function render1(){
   const noInv=raw('div')==='na';
   $('wrap_invFee').classList.toggle('hide',noInv);
 
+  const REQ=['net','gross','exp','ess','liquid','retSav','seDep'];
+  const qs=[...document.querySelectorAll('#form1 .fh-f')].filter(w=>!w.classList.contains('hide')).map(w=>w.querySelector('select,input')).filter(el=>el&&(el.tagName==='SELECT'||REQ.includes(el.id)));
+  const miss=qs.filter(el=>el.value==='');
+  document.querySelectorAll('.fh-after').forEach(e=>e.classList.toggle('hide',miss.length>0));
+  if(miss.length){
+    const done=qs.length-miss.length,pct=Math.round(done/qs.length*100);
+    $('liveLbl').textContent='הציון יופיע אחרי שתענו על כל השאלות';
+    $('liveScore').textContent=`נשארו ${miss.length}`;$('liveTier').textContent='';
+    $('gauge').innerHTML=gaugeSVG(null);
+    $('tierBox').innerHTML=`<b>עניתם על ${done} מתוך ${qs.length} שאלות</b><div class="fh-bar" style="margin:8px 0"><i style="width:${pct}%;background:var(--rust)"></i></div>`;
+    $('tierText').textContent='אפשר גם ללחוץ על אחת הדוגמאות למעלה כדי לראות איך התוצאה נראית. השאלות שעוד חסרות:';
+    $('capBox').innerHTML='<div class="fh-miss">'+miss.slice(0,6).map(el=>`<button type="button" data-go="${el.id}">${$('wrap_'+el.id).querySelector('label').textContent}</button>`).join('')+(miss.length>6?`<span class="fh-note" style="align-self:center">ועוד ${miss.length-6}</span>`:'')+'</div>';
+    $('secBars').innerHTML='';
+    return;
+  }
+  $('liveLbl').textContent='הציון שלך:';
   const R=compute1(),t=tierOf(R.s10);
   $('liveScore').textContent=R.s10.toFixed(1)+' מתוך 10';$('liveTier').textContent=t[0];
   $('gauge').innerHTML=gaugeSVG(R.s10);
@@ -248,7 +265,8 @@ const P1={
  trouble:{age:'32',emp:'emp',earners:'1',deps:'yes',net:13000,gross:16500,exp:14200,ess:12000,bills:'late',od:'chronic',budget:'no',liquid:2000,sink:'no',auto:'no',cons:2600,mort:0,hi:14000,credit:'unk',dis:'unk',life:'none',health:'basic',will:'none',penRate:18.5,depFee:3,accFee:0.4,retSav:60000,hish:'none',invM:'no',invFee:0,div:'na',eq:'',goals:'none'}
 };
 function applyPreset(p){Object.entries(p).forEach(([k,val])=>{const e=$(k);if(e)e.value=val;});}
-if(HAS1){document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{applyPreset(P1[b.dataset.p]);render1();});
+if(HAS1){$('capBox').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const el=$(b.dataset.go);el.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>el.focus({preventScroll:true}),350);});
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{applyPreset(P1[b.dataset.p]);render1();});
 $('form1').addEventListener('input',render1);$('form1').addEventListener('change',render1);}
 
 /* ---------- TAB 2: data ---------- */
@@ -289,33 +307,33 @@ function pctSCF(w,age){
 
 const SEC2=[
  {icon:'👤',title:'פרטים',sub:'הגיל קובע את קבוצת ההשוואה.',fields:[
-  {id:'w_age',label:'גיל',t:'n',u:'שנים',d:35},
+  {id:'w_age',label:'גיל',t:'n',u:'שנים',d:'',p:'למשל 35'},
   {id:'w_adults',label:'מבוגרים במשק הבית',t:'s',o:[['1','1'],['2','2 (זוג)']],h:'העושר למבוגר הוא העושר של משק הבית חלקי מספר המבוגרים.'},
-  {id:'w_inc',label:'הכנסה שנתית ברוטו של משק הבית',t:'n',u:'₪',d:288000,h:'לנוסחת "המיליונר מהבית ממול".'},
-  {id:'w_inh',label:'ירושות ומתנות גדולות שקיבלתם',t:'n',u:'₪',d:0},
+  {id:'w_inc',label:'הכנסה שנתית ברוטו של משק הבית',t:'n',u:'₪',d:'',p:'למשל 288,000',h:'לנוסחת "המיליונר מהבית ממול".'},
+  {id:'w_inh',label:'ירושות ומתנות גדולות שקיבלתם',t:'n',u:'₪',d:'',p:'0 אם אין'},
   {id:'w_rate',label:'שער דולר',t:'n',u:'₪ לדולר',d:3.33}
  ]},
  {icon:'🏦',title:'חיסכון פנסיוני וארוך טווח',sub:'הסכומים מהדוח השנתי או מהמסלקה הפנסיונית (בכל משק הבית).',fields:[
-  {id:'a_pen',label:'קרן פנסיה',t:'n',u:'₪',d:220000},
-  {id:'a_bm',label:'ביטוח מנהלים וקופות גמל לתגמולים',t:'n',u:'₪',d:0},
-  {id:'a_hish',label:'קרן השתלמות',t:'n',u:'₪',d:60000},
-  {id:'a_gemel',label:'קופת גמל להשקעה או פוליסת חיסכון',t:'n',u:'₪',d:20000}
+  {id:'a_pen',label:'קרן פנסיה',t:'n',u:'₪',d:'',p:'0'},
+  {id:'a_bm',label:'ביטוח מנהלים וקופות גמל לתגמולים',t:'n',u:'₪',d:'',p:'0'},
+  {id:'a_hish',label:'קרן השתלמות',t:'n',u:'₪',d:'',p:'0'},
+  {id:'a_gemel',label:'קופת גמל להשקעה או פוליסת חיסכון',t:'n',u:'₪',d:'',p:'0'}
  ]},
  {icon:'📈',title:'השקעות ונזילות',sub:'שווי נוכחי.',fields:[
-  {id:'a_cash',label:'עו"ש, פיקדונות, קרן כספית',t:'n',u:'₪',d:50000},
-  {id:'a_inv',label:'תיק השקעות (מניות, קרנות סל, אג"ח)',t:'n',u:'₪',d:40000},
-  {id:'a_alt',label:'קריפטו, זהב והשקעות אלטרנטיביות',t:'n',u:'₪',d:0}
+  {id:'a_cash',label:'עו"ש, פיקדונות, קרן כספית',t:'n',u:'₪',d:'',p:'0'},
+  {id:'a_inv',label:'תיק השקעות (מניות, קרנות סל, אג"ח)',t:'n',u:'₪',d:'',p:'0'},
+  {id:'a_alt',label:'קריפטו, זהב והשקעות אלטרנטיביות',t:'n',u:'₪',d:'',p:'0'}
  ]},
  {icon:'🏠',title:'נדל"ן ונכסים',sub:'בשווי שוק של היום, לא במחיר שקניתם.',fields:[
-  {id:'a_home',label:'דירת מגורים',t:'n',u:'₪',d:0},
-  {id:'a_re2',label:'נדל"ן נוסף (להשקעה, בחו"ל, קרקע)',t:'n',u:'₪',d:0},
-  {id:'a_car',label:'רכבים',t:'n',u:'₪',d:40000},
-  {id:'a_oth',label:'עסק ונכסים אחרים',t:'n',u:'₪',d:0}
+  {id:'a_home',label:'דירת מגורים',t:'n',u:'₪',d:'',p:'0'},
+  {id:'a_re2',label:'נדל"ן נוסף (להשקעה, בחו"ל, קרקע)',t:'n',u:'₪',d:'',p:'0'},
+  {id:'a_car',label:'רכבים',t:'n',u:'₪',d:'',p:'0'},
+  {id:'a_oth',label:'עסק ונכסים אחרים',t:'n',u:'₪',d:'',p:'0'}
  ]},
  {icon:'📉',title:'התחייבויות',sub:'יתרות חוב נוכחיות.',fields:[
-  {id:'l_mort',label:'יתרת משכנתא',t:'n',u:'₪',d:0},
-  {id:'l_loan',label:'הלוואות (רכב, בנק, חוץ-בנקאי)',t:'n',u:'₪',d:20000},
-  {id:'l_od',label:'מינוס ואשראי בכרטיס',t:'n',u:'₪',d:0}
+  {id:'l_mort',label:'יתרת משכנתא',t:'n',u:'₪',d:'',p:'0'},
+  {id:'l_loan',label:'הלוואות (רכב, בנק, חוץ-בנקאי)',t:'n',u:'₪',d:'',p:'0'},
+  {id:'l_od',label:'מינוס ואשראי בכרטיס',t:'n',u:'₪',d:'',p:'0'}
  ]}
 ];
 if(HAS2){buildForm(SEC2,$('form2'));
@@ -359,6 +377,10 @@ function renderMix(G,assets,liab){
   $('mixNote').innerHTML=notes.map(x=>`<p style="margin:.4rem 0">${x}</p>`).join('');
 }
 function render2(){
+  const AF=['a_pen','a_bm','a_hish','a_gemel','a_cash','a_inv','a_alt','a_home','a_re2','a_car','a_oth','l_mort','l_loan','l_od'];
+  const ready=raw('w_age')!==''&&AF.some(i=>raw(i)!=='');
+  document.querySelectorAll('.fh-after').forEach(e=>e.classList.toggle('hide',!ready));
+  if(!ready){$('liveW').innerHTML='מלאו גיל ולפחות נכס או חוב אחד, ותראו איפה אתם בסולם של בני גילכם.';return;}
   const age=clamp(v('w_age'),18,100),adults=+raw('w_adults')||1,rate=v('w_rate')||3.33;
   const G={pen:v('a_pen')+v('a_bm'),hish:v('a_hish'),gemel:v('a_gemel'),liq:v('a_cash'),inv:v('a_inv')+v('a_alt'),home:v('a_home'),re2:v('a_re2'),car:v('a_car')+v('a_oth')};
   const assets=Object.values(G).reduce((x,y)=>x+y,0);
@@ -367,7 +389,7 @@ function render2(){
   const nw=assets-liab, nwAd=nw/adults, nwAdUSD=nwAd/rate, nwUSD=nw/rate;
   const IL=UBS.find(c=>c[0]==='ישראל'), Mil=countryModel(IL,age);
   const pIL=pctModel(nwAdUSD,Mil), rung=clamp(Math.ceil(pIL/10),1,10);
-  $('liveRung').textContent=rung;
+  $('liveW').innerHTML=`אתם בשלב <b id="liveRung">${rung}</b> מתוך 10 בסולם העושר של בני גילכם בישראל`;
   $('ilSub').innerHTML=`הון נקי של משק הבית: <b>${nis(nw)}</b>, כלומר <b>${nis(nwAd)}</b> למבוגר. בני ${Math.round(age)} בישראל: בערך <b>${pIL<1?'פחות מ-1':Math.round(pIL)}%</b> מהם מחזיקים פחות מכם (אומדן).`;
   $('rungs').innerHTML=Array.from({length:10},(_,i)=>`<span class="${i+1===rung?'on':''}">${i+1}</span>`).join('');
   ladder($('ladderIL'),pIL,[[25,'25%'],[50,'חציון'],[75,'75%'],[90,'90%']]);
@@ -403,11 +425,13 @@ function render2(){
   $('chart').innerHTML=chartSVG(age,nwAdUSD,rate);
 
   // Millionaire next door
+  const noInc=raw('w_inc')==='';
   const exp=Math.max(0,age*v('w_inc')/10-v('w_inh'));
   const ratio=exp>0?nw/exp:0;
   const cls=ratio>=2?['PAW: צובר מצטיין','var(--good)']:ratio>0.5?['AAW: צובר ממוצע','var(--mid)']:['UAW: צובר חלש','var(--bad)'];
   $('mnd').innerHTML=[['עושר צפוי לפי הנוסחה',nis(exp)],['העושר שלכם',nis(nw)],['יחס',`<span style="color:${cls[1]}">פי ${ratio.toFixed(2)}</span>`]].map(k=>`<div class="fh-kpi"><div class="fh-t">${k[0]}</div><div class="fh-v">${k[1]}</div></div>`).join('');
-  $('mndNote').innerHTML=`הקטגוריה שלכם: <b style="color:${cls[1]}">${cls[0]}</b>. ל-PAW צריך ${nis(2*exp)}. הערה: סטנלי עצמו הזהיר שהנוסחה מחמירה עם מי שצעיר בהרבה מ-57, ושכדאי להוריד מהגיל את השנים שבהן לא עבדתם במשרה מלאה (צבא, לימודים).`;
+  if(noInc){$('mnd').innerHTML='';$('mndNote').innerHTML='כדי לחשב, מלאו למעלה את ההכנסה השנתית ברוטו של משק הבית.';}
+  else $('mndNote').innerHTML=`הקטגוריה שלכם: <b style="color:${cls[1]}">${cls[0]}</b>. ל-PAW צריך ${nis(2*exp)}. הערה: סטנלי עצמו הזהיר שהנוסחה מחמירה עם מי שצעיר בהרבה מ-57, ושכדאי להוריד מהגיל את השנים שבהן לא עבדתם במשרה מלאה (צבא, לימודים).`;
 
   // country list
   const rows=UBS.map(c=>[c[0],c[2]]).sort((a,b)=>b[1]-a[1]);

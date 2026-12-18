@@ -23,7 +23,7 @@
 <meta name="theme-color" content="#faf4ea">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="מחיר החופש · RSS" href="/feed.xml">
-<link rel="stylesheet" href="/styles.css?v=mxsp42cj">
+<link rel="stylesheet" href="/styles.css?v=mxsrzcjp">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"מה נחשב התנהלות כלכלית נכונה?","acceptedAnswer":{"@type":"Answer","text":"הוצאות נמוכות מההכנסה, קרן חירום של 3 עד 6 חודשי הוצאה, בלי מינוס קבוע, החזרי חובות סבירים, ביטוח מתאים, הפקדה לפנסיה בדמי ניהול נמוכים, והשקעה קבועה ומפוזרת."}},{"@type":"Question","name":"איך מחושב הציון?","acceptedAnswer":{"@type":"Answer","text":"כל מדד מקבל ציון בין 0 ל-100, והציון הכולל הוא ממוצע משוקלל שמומר לסולם 1–10. נורה אדומה, כמו מינוס קבוע או הוצאות גבוהות מההכנסה, מגבילה את הציון גם כשכל השאר טוב."}},{"@type":"Question","name":"מה עושים עם ציון נמוך?","acceptedAnswer":{"@type":"Answer","text":"מתחילים מהשורה הראשונה ברשימה \"מה הכי ישפר את הציון\". בדרך כלל אלה יציאה מהמינוס, בניית קרן חירום ומעקב אחרי ההוצאות, והם משפרים את הציון הכי מהר."}},{"@type":"Question","name":"זה מתאים גם למובטלים?","acceptedAnswer":{"@type":"Answer","text":"כן. מי שבוחר \"מובטל\" מקבל מדדים מותאמים: כמה זמן החיסכון יחזיק, מיצוי דמי אבטלה ושמירה על הכיסוי הביטוחי בקרן הפנסיה."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"בית","item":"https://mehirhahofesh.com/"},{"@type":"ListItem","position":2,"name":"כלים","item":"https://mehirhahofesh.com/tools/"},{"@type":"ListItem","position":3,"name":"ציון התנהלות כלכלית","item":"https://mehirhahofesh.com/tools/score/"}]}]}</script>
 </head>
 <body>
@@ -178,10 +178,17 @@ footer{color:var(--mute);font-size:.8rem;text-align:center;margin-top:30px}
 [data-theme=dark] .clist li:nth-child(odd){background:#2f251b}
 [data-theme=dark] .fh-f .fh-in{background:var(--s2)}
 [data-theme=dark] svg text[fill="#2b2420"]{fill:#f3e9da}
+
+.fh-after.hide{display:none}
+.fh-miss{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.fh-miss button{font:inherit;font-size:.82rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px dashed var(--rust);background:transparent;color:var(--rust);border-radius:99px;padding:5px 11px;cursor:pointer}
+.fh-miss button:hover{background:var(--soft)}
+.fh-f select:invalid,.fh-f select option[value=""]{color:var(--mute)}
+.scorebox>*{min-width:0;max-width:100%}.scorebox>div:last-child{width:100%}
 </style>
     <div class="c fhx" style="padding:1rem 0 2rem;max-width:56rem">
       
-  <div class="fh-live"><span>הציון שלך כרגע:</span><b id="liveScore">–</b><span id="liveTier" class="fh-note"></span></div>
+  <div class="fh-live"><span id="liveLbl">הציון שלך:</span><b id="liveScore">–</b><span id="liveTier" class="fh-note"></span></div>
   <div class="fh-presets"><span class="fh-note" style="align-self:center">דוגמאות למילוי מהיר:</span>
     <button data-p="young">שכיר צעיר, 27</button>
     <button data-p="family">משפחה עם משכנתא, 38</button>
@@ -201,22 +208,22 @@ footer{color:var(--mute);font-size:.8rem;text-align:center;margin-top:30px}
         <div id="capBox"></div>
       </div>
     </div>
-    <h3 style="margin:16px 0 4px;font-size:1rem">ציון לפי קטגוריה</h3>
+    <h3 class="fh-after" style="margin:16px 0 4px;font-size:1rem">ציון לפי קטגוריה</h3>
     <div class="fh-bars" id="secBars"></div>
   </div>
 
-  <div class="fh-card">
+  <div class="fh-card fh-after">
     <h2>🎯 מה הכי ישפר את הציון</h2>
     <p class="fh-sub">ממוין לפי כמה נקודות (בסולם 1 עד 10) כל צעד יכול להוסיף אם תגיעו בו ליעד.</p>
     <ol class="recs" id="recs"></ol>
   </div>
 
-  <div class="fh-card">
+  <div class="fh-card fh-after">
     <h2>👥 איך אתם ביחס לאחרים</h2>
     <ul class="cmp" id="cmp"></ul>
   </div>
 
-  <div class="fh-card">
+  <div class="fh-card fh-after">
     <h2>🔍 פירוט כל 24 המדדים</h2>
     <p class="fh-sub">לכל מדד: הערך שלכם, הציון (0 עד 100), המשקל שלו בציון הכולל, והסף שעליו הוא נמדד.</p>
     <div style="overflow-x:auto"><table class="crit" id="critTable"></table></div>
@@ -264,7 +271,7 @@ footer{color:var(--mute);font-size:.8rem;text-align:center;margin-top:30px}
       <button class="btn" type="submit">הרשמה</button>
     </form>
   </div></div></section>
-    <script src="/fh.js?v=mxsp42cj" defer></script>
+    <script src="/fh.js?v=mxsrzcjp" defer></script>
   </main>
 <div class="dis"><div class="c">
     <b>גילוי נאות ואזהרה:</b>
@@ -310,6 +317,6 @@ footer{color:var(--mute);font-size:.8rem;text-align:center;margin-top:30px}
   </div></footer>
 <div id="ck" class="ck" hidden><p>האתר משתמש ב-Google Analytics כדי להבין כמה אנשים קוראים ומה מעניין אותם. <a href="/privacy/">פרטים</a></p><div class="ckb"><button type="button" data-ck="1">מאשר</button><button type="button" data-ck="0" class="ghost">לא תודה</button></div></div>
 <script>(function(){var ID='G-W2LEVLL0V5';function load(){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',ID,{anonymize_ip:true});}var c=null;try{c=localStorage.getItem('ck')}catch(e){}if(c==='1')load();else if(c===null){var b=document.getElementById('ck');b.hidden=false;b.addEventListener('click',function(e){var v=e.target.getAttribute('data-ck');if(v===null)return;try{localStorage.setItem('ck',v)}catch(x){}b.hidden=true;if(v==='1')load();});}})();</script>
-<script src="/app.js?v=mxsp42cj" defer></script>
+<script src="/app.js?v=mxsrzcjp" defer></script>
 </body>
 </html>
