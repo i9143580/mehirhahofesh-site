@@ -34,6 +34,10 @@
 /post/eat-to-work/  /post-eat-to-work  200
 /post/eat-to-work  /post-eat-to-work  200
 /tools/  /tools  200
+/tools/score/  /tools-score  200
+/tools/score  /tools-score  200
+/tools/wealth/  /tools-wealth  200
+/tools/wealth  /tools-wealth  200
 /tools/freedom/  /tools-freedom  200
 /tools/freedom  /tools-freedom  200
 /tools/leaks/  /tools-leaks  200

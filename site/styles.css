@@ -147,3 +147,13 @@ body.en .hand{font-family:var(--fd)}
 .faq details{border-bottom:1px solid var(--line);padding:.85rem 0}
 .faq summary{cursor:pointer;font-weight:700;list-style-position:inside}
 .faq details p{margin:.55rem 0 0;color:var(--mut)}
+
+/* new tools block (home) */
+.nwt{background:var(--s);border:2px solid var(--ink);border-radius:1.2rem;padding:1.2rem 1.2rem 1.3rem}
+.nwg{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.8rem}
+.nwc{display:flex;align-items:center;gap:.8rem;background:var(--bg);border:1px solid var(--line);border-radius:1rem;padding:.9rem 1rem;color:inherit;text-decoration:none;transition:transform .15s}
+.nwc:hover{transform:translateY(-2px);border-color:var(--ac)}
+.nwi{font-size:2.2rem;line-height:1}
+.nwc b{display:block;font-size:1.05rem}
+.nwc .d{display:block;color:var(--mut);font-size:.88rem}
+.nwc .go{margin-inline-start:auto;color:var(--ac);font-weight:700;white-space:nowrap;font-size:.9rem}
