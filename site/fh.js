@@ -69,6 +69,25 @@ const SECTIONS=[
  ]}
 ];
 
+const escA=x=>String(x).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+function shareBox(text,camp){
+  const cn=document.querySelector('link[rel=canonical]');const base=(cn&&cn.href)||(location.origin+location.pathname);
+  const link=m=>base+'?utm_source='+m+'&utm_medium=social&utm_campaign='+camp;
+  const t=encodeURIComponent(text);
+  return `<div class="fh-share" data-camp="${camp}"><b>שתפו ואתגרו חברים:</b>`+
+   (navigator.share?`<button type="button" data-sh="native" data-t="${escA(text)}" data-u="${escA(link('native'))}">📤 שיתוף</button>`:'')+
+   `<a href="https://wa.me/?text=${t}%20${encodeURIComponent(link('whatsapp'))}" target="_blank" rel="noopener" data-sh="whatsapp">וואטסאפ</a>`+
+   `<a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(link('facebook'))}" target="_blank" rel="noopener" data-sh="facebook">פייסבוק</a>`+
+   `<a href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(link('linkedin'))}" target="_blank" rel="noopener" data-sh="linkedin">לינקדאין</a>`+
+   `<button type="button" data-sh="copy" data-t="${escA(text)}" data-u="${escA(link('copy'))}">העתקת קישור</button></div>`;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-sh]');if(!b)return;const m=b.dataset.sh;
+  try{if(window.gtag)window.gtag('event','share',{method:m,content_type:(b.closest('[data-camp]')||{}).dataset?.camp||''});}catch(_){}
+  if(m==='native'){e.preventDefault();navigator.share({text:b.dataset.t,url:b.dataset.u}).catch(()=>{});}
+  else if(m==='copy'){e.preventDefault();const s=b.dataset.t+' '+b.dataset.u;
+    (navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>{b.textContent='✓ הועתק';setTimeout(()=>{b.textContent='העתקת קישור';},2000);}).catch(()=>{window.prompt('העתיקו את הטקסט:',s);});}
+});
 function buildForm(spec,host,blank){
   let h='';
   spec.forEach(s=>{
@@ -222,7 +241,7 @@ function render1(){
     $('tierBox').innerHTML=`<b>עניתם על ${done} מתוך ${qs.length} שאלות</b><div class="fh-bar" style="margin:8px 0"><i style="width:${pct}%;background:var(--rust)"></i></div>`;
     $('tierText').textContent='אפשר גם ללחוץ על אחת הדוגמאות למעלה כדי לראות איך התוצאה נראית. השאלות שעוד חסרות:';
     $('capBox').innerHTML='<div class="fh-miss">'+miss.slice(0,6).map(el=>`<button type="button" data-go="${el.id}">${$('wrap_'+el.id).querySelector('label').textContent}</button>`).join('')+(miss.length>6?`<span class="fh-note" style="align-self:center">ועוד ${miss.length-6}</span>`:'')+'</div>';
-    $('secBars').innerHTML='';
+    $('secBars').innerHTML='';$('shareScore').innerHTML='';
     return;
   }
   $('liveLbl').textContent='הציון שלך:';
@@ -232,6 +251,7 @@ function render1(){
   $('tierBox').innerHTML=`<span class="tier" style="background:${t[1]}">${t[0]}</span> <span class="fh-note">ציון מקורי לפני תקרות: ${(1+9*R.s100/100).toFixed(1)}</span>`;
   $('tierText').innerHTML=t[2]+'<br><span style="font-size:.8rem">הסולם: בריא 8.2 ומעלה · מתמודד 4.6 עד 8.1 · פגיע עד 4.5</span>';
   $('capBox').innerHTML=R.caps.length?R.caps.map(c=>`<div class="flag">🚩 <b>נורה אדומה (תקרה ${c[0]}):</b> ${c[1]}</div>`).join('')+(R.capped?'':'<div class="fh-note">הציון שלכם כבר נמוך מהתקרה, אז היא לא שינתה אותו. ועדיין, כדאי לטפל בנורות האלה קודם.</div>'):'<div class="fh-note">✅ אין נורות אדומות, אף תקרה לא הופעלה.</div>';
+  $('shareScore').innerHTML=shareBox(`קיבלתי ${R.s10.toFixed(1)} מתוך 10 בבדיקת ההתנהלות הכלכלית של מחיר החופש (24 מדדים). כמה אתם מקבלים?`,'score');
   // sections
   $('secBars').innerHTML=Object.keys(SECNAMES).map(k=>{const a=R.secAgg[k];if(!a)return'';const s=a.s/a.w;return`<div class="fh-row"><span>${SECNAMES[k]}</span><div class="fh-bar"><i style="width:${s}%;background:${col(s)}"></i></div><b>${Math.round(s)}</b></div>`}).join('');
   // recs
@@ -404,6 +424,7 @@ function render2(){
   ].map(k=>`<div class="fh-kpi"><div class="fh-t">${k[0]}</div><div class="fh-v">${k[1]}</div></div>`).join('');
   const gap=x=>x>nwAd?`חסרים <b>${nis((x-nwAd)*adults)}</b> למשק הבית`:'✅ כבר עברתם';
   $('ilTargets').innerHTML=`🎯 עד החציון: ${gap(med)} · עד הרבעון העליון: ${gap(p75)} · עד העשירון העליון: ${gap(p90)}.`;
+  $('shareW').innerHTML=shareBox(`אני בשלב ${rung} מתוך 10 בסולם העושר של בני גילי בישראל (לפי מחיר החופש). באיזה שלב אתם?`,'wealth');
 
   // chosen country
   const cn=raw('cmpCountry'),cc=UBS.find(c=>c[0]===cn);
